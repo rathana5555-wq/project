@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <title>Document</title>
+    <style>
+        html {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        *, *::before, *::after {
+            box-sizing: inherit;
+        }
+        body, html {
+            min-height: 100%;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: background .3s ease, color .3s ease;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        .brand img {
+            width: 40px;
+            height: auto;
+        }
+        :root {
+            --bg-color: #fff;
+            --text-color: #111;
+            --header-bg: #0e0d0d;
+            --menu-link: #fff;
+            --panel-bg: rgba(255,255,255,.1);
+            --panel-border: rgba(255,255,255,.18);
+        }
+        
+        
+        .header {
+            display: flex;
+            color: white;
+            justify-content: space-between;
+            padding: 15px 35px;
+            align-items: center;
+            background-color: var(--header-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .brand  {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .menu  {
+            color: rgb(17, 15, 15);
+            display: flex;
+            gap: 20px;
+
+            
+        }
+        .menu a {
+            text-decoration: none;
+            color: var(--menu-link);
+            padding: 10px;
+            transition: 0.5s;
+            filter: drop-shadow(1px 1px 1px black);
+            
+        }
+        .menu a:hover {
+            background-color: white;
+            color: black;
+            padding: 10px;
+            border-radius: 10px;
+            transform: translateY(-2px);
+            transition: transform .3s ease, background-color .3s ease, color .3s ease;
+        }
+        .icon {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .icone {
+            display: flex;
+            gap: 20px ;
+            border-radius: 10px;
+            transform: translateY(5px);
+            transition: transform .3s ease;
+            cursor: pointer;
+            align-items: center;
+        }
+        .fa-solid {
+            color: white;
+            font-size: 20px;
+            filter: drop-shadow(1px 1px 1px black);
+        }
+        .fa-solid:hover {
+            transform: translateY(-3px);
+            filter: drop-shadow(1px 1px 1px white);
+            transition: transform .3s ease, filter .3s ease;
+        }
+        #home {
+            position: relative;
+            min-height: 80vh;
+            overflow: hidden;
+        }
+        #home::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.65));
+            pointer-events: none;
+            z-index: 1;
+        }
+        #home .video-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 80vh;
+            z-index: 0;
+        }
+        #home video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        section {
+            padding: 80px 0;
+        }
+        #product {
+            width: 100%;
+            background: linear-gradient(135deg, #4d94ff 0%, #1f6df5 100%);
+            color: white;
+            padding: 80px 20px 40px;
+        }
+        .product-hero {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .product-hero h2 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+        .product-hero p {
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+            max-width: 560px;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #fff;
+            color: #0e0d0d;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,.18);
+        }
+        .product-hero img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+        .product-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 24px;
+            padding: 24px;
+            text-align: left;
+            backdrop-filter: blur(10px);
+        }
+        .product-card img {
+            width: 100%;
+            margin-bottom: 18px;
+            border-radius: 18px;
+        }
+        .product-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+        .product-card p {
+            margin-bottom: 18px;
+            line-height: 1.6;
+            color: #f0f6ff;
+        }
+        .product-card button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 999px;
+            background: #fff;
+            color: #0e0d0d;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform .2s ease, background .2s ease;
+        }
+        .product-card button:hover {
+            transform: translateY(-2px);
+            background: #f3f3f3;
+        }
+        .section-panel {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            display: grid;
+            gap: 30px;
+            color: white;
+        }
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+        .section-header h2 {
+            font-size: 2.6rem;
+            margin-bottom: 0;
+        }
+        .section-header p {
+            max-width: 760px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        .section-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .section-card {
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 22px;
+            padding: 22px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform .2s ease, background .2s ease, border-color .2s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,.18);
+            border-color: rgba(255,255,255,.3);
+        }
+        .section-card img,
+        .section-card .icon-image {
+            
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            border-radius: 18px;
+            object-fit: cover;
+        }
+        .section-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+        }
+        .section-card p {
+            margin: 0;
+            line-height: 1.6;
+            color: #f0f6ff;
+        }
+        .section-detail {
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 24px;
+            padding: 28px;
+            display: grid;
+            gap: 16px;
+            align-items: center;
+        }
+        .section-detail h4 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+        .section-detail p {
+            margin: 0;
+            line-height: 1.7;
+            color: #f7fbff;
+        }
+        .section-detail img {
+            width: 100%;
+            max-width: 260px;
+            border-radius: 20px;
+            justify-self: center;
+        }
+        .section-card,
+        .section-detail,
+        .product-card {
+            background: var(--panel-bg);
+            border-color: var(--panel-border);
+        }
+        #service {
+            background-color: #934d4d;
+        }
+        #contact {
+            background-color: #48ab24;
+        }
+        #about {
+            background-color: #2e8da5;
+            color: #242424;
+        }
+
+        .well {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            max-width: 95%;
+            width: min(1000px, 92%);
+            text-align: center;
+            padding: 0.4rem 1rem;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            z-index: 2;
+            animation: smooth 5s forwards;
+        }
+        .k {
+            position: absolute;
+            top: 57%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: clamp(1rem, 2.3vw, 1.2rem);
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            max-width: 90%;
+            width: min(900px, 92%);
+            line-height: 1.6;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 16px 18px;
+            border-radius: 18px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+        }
+                .menu-box{
+            position:relative;
+        }
+        @keyframes smooth {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -60%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+        
+        #menu{
+    display:none;
+}
+
+       
+        .dropdown{
+            position:absolute;
+            top:40px;
+            right:0;
+            background:white;
+            width:180px;
+            border-radius:10px;
+            overflow:hidden;
+            display:none;
+            box-shadow:0 0 10px rgba(0,0,0,0.3);
+            
+        }
+
+        .dropdown a{
+            display:block;
+            padding:12px;
+            text-decoration:none;
+            color:black;
+        }
+
+        .dropdown a:hover{
+            background:#f0f0f0;
+
+        }
+
+        /* Show menu */
+        #menu:checked ~ .dropdown{
+            display:block;
+            transition: opacity .3s ease;
+        }
+
+        @media screen and (max-width: 1000px) {
+            .header {
+                flex-wrap: wrap;
+                justify-content: space-between;
+                padding: 15px 20px;
+                row-gap: 12px;
+            }
+            .menu {
+                display: none;
+                width: 100%;
+                justify-content: center;
+            }
+            .icon {
+                display: inline-flex;
+            }
+            .icone {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .menu-box {
+                width: auto;
+            }
+            .dropdown {
+                position: relative;
+                width: 100%;
+                top: 0;
+                right: 0;
+                border-radius: 14px;
+            }
+            #product,
+            .section-panel {
+                padding: 60px 16px 40px;
+            }
+            .product-hero {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .product-hero h2 {
+                font-size: 2.5rem;
+            }
+            .product-hero p {
+                max-width: 100%;
+            }
+            .section-header {
+                text-align: left;
+            }
+            .section-header p {
+                margin: 0;
+            }
+            .product-card,
+            .section-card,
+            .section-detail {
+                padding: 20px;
+            }
+        }
+
+        @media screen and (max-width: 720px) {
+            #home {
+                min-height: 65vh;
+            }
+            #home .video-wrapper {
+                min-height: 65vh;
+            }
+            .well {
+                font-size: 28px;
+                top: 25%;
+                padding: 0 16px;
+                text-align: center;
+            }
+            .k {
+                font-size: 16px;
+                top: 48%;
+                width: 90%;
+                padding: 0 16px;
+            }
+            .product-hero h2 {
+                font-size: 2rem;
+            }
+            .product-hero p,
+            .section-header p {
+                font-size: 1rem;
+            }
+            .section-cards,
+            .product-grid {
+                gap: 16px;
+            }
+            .dropdown a {
+                padding: 14px 14px;
+            }
+            .menu a {
+                padding: 10px 8px;
+                font-size: 0.95rem;
+            }
+        }
+
+        img:hover{
+            transform: translateY(-10px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <img src="artichoke.png" alt="siteLogo">
+            <h3>NEARK</h3>
+        </div>
+
+        <div class="menu">
+            <a href="#home">Home</a>
+            <a href="#product">Product</a>
+            <a href="#service">Service</a>
+            <a href="#contact">Contact</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div class="icone">  
+            <i class="fa-solid fa-user" onclick="toggleUserMenu()" title="Open user menu"></i>
+            <div class="menu-box">
+                <input type="checkbox" id="menu">
+                <label for="menu" class="icon">
+                    <i class="fa-solid fa-bars"></i>
+                </label>
+                <div class="dropdown">
+                    <a href="#home">Home</a>
+                    <a href="#product">Product</a>
+                    <a href="#service">Service</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#about">About</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section id="home">
+        <div class="video-wrapper">
+            <video id="hero-video" src="./IMG_0185.MP4" autoplay muted loop></video>
+        </div>
+        <div class="well">
+            <h3>Welcome to Website</h3>
+        </div>
+        <div class="k">
+            <h5>On the Insert tab, the galleries include items that are designed to coordinate with the overall look of your document. You can use these galleries to insert tables, headers, footers, lists, cover pages, and other document building blocks.</h5>
+        </div>
+    </section>
+    <section id="product">
+        <div class="product-hero">
+            <div>
+                <h2>Full Featured Collection</h2>
+                <p>Explore our curated selection of premium items and discover the perfect match for your lifestyle. Every product is crafted to deliver performance, comfort, and style.</p>
+                <a class="cta-button" href="#contact">Shop the Collection</a>
+            </div>
+            <img src="./artichoke.png" alt="Featured product">
+        </div>
+        <div class="product-grid">
+            <article class="product-card">
+                <img src="./artichoke.png" alt="Product 1">
+                <h3>Signature Series</h3>
+                <p>Modern design and powerful features that make everyday tasks effortless.</p>
+                <button>View Details</button>
+            </article>
+            <article class="product-card">
+                <img src="./artichoke.png" alt="Product 2">
+                <h3>Limited Edition</h3>
+                <p>Exclusive items with premium finishes designed for collectors and trendsetters.</p>
+                <button>View Details</button>
+            </article>
+            <article class="product-card">
+                <img src="./artichoke.png" alt="Product 3">
+                <h3>Ultimate Bundle</h3>
+                <p>Everything you need in one package, optimized for convenience and value.</p>
+                <button>View Details</button>
+            </article>
+        </div>
+    </section>
+    <section id="service">
+        <div class="section-panel">
+            <div class="section-header">
+                <h2>Our Service Icons</h2>
+                <p>Choose a service icon below to see more details about each offering, including support, customization, and delivery.</p>
+            </div>
+            <div class="section-cards">
+                <div class="section-card" onclick="updateSectionDetail('service-detail', '24/7 Support', 'Fast, reliable support whenever you need help with our products and services.', './artichoke.png')">
+                    <img class="icon-image" src="./artichoke.png" alt="Support Icon">
+                    <h3>Support</h3>
+                    <p>Icon-based service assistance.</p>
+                </div>
+                <div class="section-card" onclick="updateSectionDetail('service-detail', 'Custom Design', 'Personalized solutions tailored to your exact requirements.', './artichoke.png')">
+                    <img class="icon-image" src="./artichoke.png" alt="Customization Icon">
+                    <h3>Customization</h3>
+                    <p>Designs built to fit your needs.</p>
+                </div>
+                <div class="section-card" onclick="updateSectionDetail('service-detail', 'Fast Delivery', 'Quick delivery options with real-time tracking and updates.', './artichoke.png')">
+                    <img class="icon-image" src="./artichoke.png" alt="Delivery Icon">
+                    <h3>Delivery</h3>
+                    <p>Reliable delivery right to your door.</p>
+                </div>
+            </div>
+            <div class="section-detail" id="service-detail">
+                <h4>Service details</h4>
+                <p>Select an icon to view service information here.</p>
+                <img src="./artichoke.png" alt="Service preview">
+            </div>
+        </div>
+    </section>
+    <section id="contact">
+        <div class="section-panel">
+            <div class="section-header">
+                <h2>Contact Icons</h2>
+                <p>Click through contact icons to find the best way to reach us, whether by phone, email, or visiting our location.</p>
+            </div>
+            <div class="section-cards">
+                <div class="section-card" onclick="updateSectionDetail('contact-detail', 'Phone Support', 'Call our team directly for immediate assistance and inquiries.', './artichoke.png')">
+                    <img class="icon-image" src="./artichoke.png" alt="Phone Icon">
+                    <h3>Phone</h3>
+                    <p>Reach us by phone.</p>
+                </div>
+                <div class="section-card" onclick="updateSectionDetail('contact-detail', 'Email', 'Send a message anytime and we will reply as soon as possible.', './artichoke.png')">
+                    <img class="icon-image" src="./artichoke.png" alt="Email Icon">
+                    <h3>Email</h3>
+                    <p>Contact via email.</p>
+                </div>
+                <div class="section-card" onclick="updateSectionDetail('contact-detail', 'Visit Us', 'Find our address and office hours for an in-person appointment.', './artichoke.png')">
+                    <img class="icon-image" src="./artichoke.png" alt="Location Icon">
+                    <h3>Visit</h3>
+                    <p>Visit our location.</p>
+                </div>
+            </div>
+            <div class="section-detail" id="contact-detail">
+                <h4>Contact details</h4>
+                <p>Choose a contact icon to see details here.</p>
+                <img src="./artichoke.png" alt="Contact preview">
+            </div>
+        </div>
+    </section>
+    <section id="about">
+        <div class="section-panel">
+            <div class="section-header">
+                <h2>About Icons</h2>
+                <p>Explore our company story through icons representing mission, team, and history.</p>
+            </div>
+            <div class="section-cards">
+                <div class="section-card" onclick="updateSectionDetail('about-detail', 'Our Mission', 'We build experiences that connect people, products, and innovation.', './artichoke.png')">
+                    <img class="icon-image" src="./artichoke.png" alt="Mission Icon">
+                    <h3>Mission</h3>
+                    <p>Our guiding purpose.</p>
+                </div>
+                <div class="section-card" onclick="updateSectionDetail('about-detail', 'Our Team', 'A collaborative team focused on creativity, quality, and service.', './artichoke.png')">
+                    <img class="icon-image" src="./artichoke.png" alt="Team Icon">
+                    <h3>Team</h3>
+                    <p>People behind the brand.</p>
+                </div>
+                <div class="section-card" onclick="updateSectionDetail('about-detail', 'Our Story', 'Learn how we started and where we are headed next.', './artichoke.png')">
+                    <img class="icon-image" src="./artichoke.png" alt="Story Icon">
+                    <h3>Story</h3>
+                    <p>Company history at a glance.</p>
+                </div>
+            </div>
+            <div class="section-detail" id="about-detail">
+                <h4>About details</h4>
+                <p>Select an icon to learn more about us.</p>
+                <img src="./artichoke.png" alt="About preview">
+            </div>
+        </div>
+    </section>
+    
+</body>
+</html>
